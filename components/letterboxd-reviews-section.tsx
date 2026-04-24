@@ -100,7 +100,7 @@ function StarRating({ rating }: { rating: number }) {
       <Star
         key={i}
         className={`w-4 h-4 ${
-          i < rating ? "fill-film-gold text-film-gold" : "text-film-gold/30"
+          i < rating ? "fill-yellow-500 text-yellow-500" : "text-film-dark/20"
         }`}
       />
     )
@@ -123,12 +123,30 @@ export default function LetterboxdReviewsSection() {
   }
 
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden">
-      {/* Background with subtle gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-film-dark via-film-charcoal to-film-dark" />
-
-      {/* Film grain texture */}
-      <div className="absolute inset-0 bg-film-grain opacity-[0.03] pointer-events-none" />
+    <section className="relative py-24 md:py-32 overflow-hidden bg-white">
+      {/* Subtle sunflower pattern background */}
+      <div className="absolute inset-0 opacity-[0.02]">
+        <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="sunflower-pattern-reviews" x="0" y="0" width="25" height="25" patternUnits="userSpaceOnUse">
+              <circle cx="12.5" cy="12.5" r="6" fill="none" stroke="#3d2914" strokeWidth="0.3" />
+              <circle cx="12.5" cy="12.5" r="3" fill="#3d2914" />
+              {[...Array(10)].map((_, i) => (
+                <ellipse
+                  key={i}
+                  cx="12.5"
+                  cy="4"
+                  rx="1.5"
+                  ry="3"
+                  fill="#eab308"
+                  transform={`rotate(${i * 36} 12.5 12.5)`}
+                />
+              ))}
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#sunflower-pattern-reviews)" />
+        </svg>
+      </div>
 
       {/* Content */}
       <div className="relative z-10">
@@ -141,16 +159,16 @@ export default function LetterboxdReviewsSection() {
               <div className="w-3 h-3 rounded-full bg-[#40bcf4]" />
               <div className="w-3 h-3 rounded-full bg-[#ff8000]" />
             </div>
-            <span className="text-sm uppercase tracking-[0.2em] text-film-gold/60">
+            <span className="text-sm uppercase tracking-[0.2em] text-yellow-600">
               Film Reviews
             </span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
-              <h2 className="font-serif text-4xl md:text-5xl text-film-cream mb-4">
+              <h2 className="font-serif text-4xl md:text-5xl text-film-dark mb-4">
                 Letterboxd Reviews
               </h2>
-              <p className="text-film-cream/60 max-w-xl">
+              <p className="text-film-dark/60 max-w-xl">
                 My thoughts on films that have moved, inspired, and stayed with me.
               </p>
             </div>
@@ -158,12 +176,13 @@ export default function LetterboxdReviewsSection() {
               href="https://letterboxd.com/nerissa_eryn/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-film-gold hover:text-film-cream transition-colors group"
+              className="inline-flex items-center gap-2 text-film-dark hover:text-yellow-600 transition-colors group"
             >
               <span className="text-sm uppercase tracking-wider">View Profile</span>
               <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
+          <div className="w-24 h-1 bg-yellow-500 mt-6" />
         </div>
 
         {/* Carousel container */}
@@ -171,14 +190,14 @@ export default function LetterboxdReviewsSection() {
           {/* Navigation arrows */}
           <button
             onClick={() => scroll("left")}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-film-charcoal/80 backdrop-blur-sm border border-film-gold/20 flex items-center justify-center text-film-cream hover:bg-film-gold/20 transition-colors"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm border-2 border-film-dark/20 flex items-center justify-center text-film-dark hover:bg-yellow-500 hover:border-film-dark transition-colors"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <button
             onClick={() => scroll("right")}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-film-charcoal/80 backdrop-blur-sm border border-film-gold/20 flex items-center justify-center text-film-cream hover:bg-film-gold/20 transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm border-2 border-film-dark/20 flex items-center justify-center text-film-dark hover:bg-yellow-500 hover:border-film-dark transition-colors"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-6 h-6" />
@@ -194,11 +213,11 @@ export default function LetterboxdReviewsSection() {
               <button
                 key={review.id}
                 onClick={() => setSelectedReview(review)}
-                className="group flex-shrink-0 snap-center focus:outline-none focus-visible:ring-2 focus-visible:ring-film-gold rounded-lg"
+                className="group flex-shrink-0 snap-center focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 rounded-lg"
               >
                 <div className="relative w-48 md:w-56 overflow-hidden rounded-lg">
                   {/* Poster */}
-                  <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-2xl">
+                  <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-xl border-2 border-transparent group-hover:border-film-dark transition-colors">
                     <Image
                       src={review.posterUrl}
                       alt={review.movieTitle}
@@ -210,7 +229,7 @@ export default function LetterboxdReviewsSection() {
 
                     {/* "Read Review" hint on hover */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="text-sm font-medium text-film-cream bg-film-dark/60 backdrop-blur-sm px-4 py-2 rounded-full border border-film-gold/30">
+                      <span className="text-sm font-medium text-white bg-film-dark/60 backdrop-blur-sm px-4 py-2 rounded-full border border-yellow-500/50">
                         Read Review
                       </span>
                     </div>
@@ -218,10 +237,10 @@ export default function LetterboxdReviewsSection() {
 
                   {/* Info below poster */}
                   <div className="mt-4 text-left">
-                    <h3 className="font-serif text-lg text-film-cream group-hover:text-film-gold transition-colors truncate">
+                    <h3 className="font-serif text-lg text-film-dark group-hover:text-yellow-600 transition-colors truncate">
                       {review.movieTitle}
                     </h3>
-                    <p className="text-sm text-film-cream/50 mb-2">{review.year}</p>
+                    <p className="text-sm text-film-dark/50 mb-2">{review.year}</p>
                     <StarRating rating={review.rating} />
                   </div>
                 </div>
@@ -234,17 +253,17 @@ export default function LetterboxdReviewsSection() {
       {/* Review Modal */}
       {selectedReview && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-film-dark/90 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-film-dark/80 backdrop-blur-sm"
           onClick={() => setSelectedReview(null)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-film-charcoal rounded-2xl border border-film-gold/20 shadow-2xl"
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white rounded-2xl border-2 border-film-dark/10 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               onClick={() => setSelectedReview(null)}
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-film-dark/60 backdrop-blur-sm flex items-center justify-center text-film-cream hover:text-film-gold transition-colors"
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-film-dark/10 hover:bg-yellow-500 flex items-center justify-center text-film-dark transition-colors"
               aria-label="Close review"
             >
               <X className="w-5 h-5" />
@@ -265,28 +284,28 @@ export default function LetterboxdReviewsSection() {
               {/* Review content */}
               <div className="flex-1 p-6 md:p-8">
                 <div className="mb-4">
-                  <h3 className="font-serif text-2xl md:text-3xl text-film-cream mb-1">
+                  <h3 className="font-serif text-2xl md:text-3xl text-film-dark mb-1">
                     {selectedReview.movieTitle}
                   </h3>
-                  <p className="text-film-cream/50 mb-3">
+                  <p className="text-film-dark/50 mb-3">
                     {selectedReview.year} &middot; Reviewed {selectedReview.reviewDate}
                   </p>
                   <StarRating rating={selectedReview.rating} />
                 </div>
 
-                <div className="prose prose-invert prose-sm max-w-none">
-                  <p className="text-film-cream/80 leading-relaxed whitespace-pre-line">
+                <div className="prose prose-sm max-w-none">
+                  <p className="text-film-dark/80 leading-relaxed whitespace-pre-line">
                     {selectedReview.reviewText}
                   </p>
                 </div>
 
                 {/* Letterboxd link */}
-                <div className="mt-8 pt-6 border-t border-film-gold/10">
+                <div className="mt-8 pt-6 border-t border-film-dark/10">
                   <a
                     href={selectedReview.letterboxdUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 text-sm text-film-cream/60 hover:text-film-gold transition-colors group"
+                    className="inline-flex items-center gap-3 text-sm text-film-dark/60 hover:text-yellow-600 transition-colors group"
                   >
                     <div className="flex gap-1">
                       <div className="w-2 h-2 rounded-full bg-[#00e054]" />

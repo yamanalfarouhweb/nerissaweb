@@ -20,11 +20,11 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Nerissa Eryn | Filmmaker & Visual Storyteller',
-  description: 'Portfolio of Nerissa Eryn - A film student crafting cinematic narratives that explore the depths of human emotion and the poetry of visual storytelling.',
+  title: 'Nerissa Gladstone | Screenwriter',
+  description: 'Portfolio of Nerissa Gladstone - A screenwriter and film student based in Newcastle upon Tyne, crafting cinematic narratives.',
   generator: 'v0.app',
-  keywords: ['filmmaker', 'film student', 'visual storyteller', 'cinematography', 'portfolio'],
-  authors: [{ name: 'Nerissa Eryn' }],
+  keywords: ['screenwriter', 'film student', 'filmmaker', 'screenplay', 'portfolio'],
+  authors: [{ name: 'Nerissa Gladstone' }],
   icons: {
     icon: [
       {
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'Nerissa Eryn | Filmmaker & Visual Storyteller',
-    description: 'Crafting cinematic narratives that explore the depths of human emotion.',
+    title: 'Nerissa Gladstone | Screenwriter',
+    description: 'Portfolio of Nerissa Gladstone - Screenwriter and film student.',
     type: 'website',
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0f',
+  themeColor: '#f5f0e6',
   width: 'device-width',
   initialScale: 1,
 }
@@ -61,8 +61,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} bg-film-dark`}>
-      <body className="font-sans antialiased bg-film-dark text-film-cream">
+    <html lang="en" className={`${inter.variable} ${playfair.variable} bg-film-cream`}>
+      <body className="font-sans antialiased bg-film-cream text-film-dark">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

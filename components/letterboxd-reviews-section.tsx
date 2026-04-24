@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight, X, Star } from "lucide-react"
+import { ChevronLeft, ChevronRight, X, Star, ExternalLink } from "lucide-react"
 
 interface Review {
   id: number
@@ -12,6 +12,7 @@ interface Review {
   rating: number
   reviewDate: string
   reviewText: string
+  letterboxdUrl: string
 }
 
 const reviews: Review[] = [
@@ -22,6 +23,7 @@ const reviews: Review[] = [
     posterUrl: "https://image.tmdb.org/t/p/w500/xvGCCK8s11wxJHEJkBtvJcBy5Sz.jpg",
     rating: 5,
     reviewDate: "April 2026",
+    letterboxdUrl: "https://letterboxd.com/nerissa_eryn/",
     reviewText: `GRACE ROCKY SAVE STARS
 
 when i was taught film at a-level, we learnt that a film is comprised of mise-en-scene, cinematography, sound and editing.
@@ -48,8 +50,9 @@ i would hope that people do not compare this film to what they know, but seeing 
     movieTitle: "Challengers",
     year: "2024",
     posterUrl: "https://image.tmdb.org/t/p/w500/H6vke7zGiuLsz4v4RPeReb9rsv.jpg",
-    rating: 4,
+    rating: 5,
     reviewDate: "April 2024",
+    letterboxdUrl: "https://letterboxd.com/nerissa_eryn/",
     reviewText: `"you have a better shot with a handgun in your mouth"
 
 zendaya, mike faist and josh o'connor collaboratively steal the show with a collective performance of betrayal and loyalty.
@@ -70,8 +73,9 @@ all in all, yet another triumph created by luca guadagnino and by watching this 
     movieTitle: "Dune: Part Two",
     year: "2024",
     posterUrl: "https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg",
-    rating: 4.5,
+    rating: 5,
     reviewDate: "March 2024",
+    letterboxdUrl: "https://letterboxd.com/nerissa_eryn/",
     reviewText: `"there is no one in this room who can stand against me" - paul maud'dib usul atreides
 
 dune: part two is a film that has a runtime of 167 minutes, and yet on my second rewatch of this film it felt like no time has passed at all - the storytelling is simply that good. 
@@ -91,33 +95,16 @@ in conclusion, dune: part two is a film that cannot and will not be missed by al
 
 function StarRating({ rating }: { rating: number }) {
   const stars = []
-  const fullStars = Math.floor(rating)
-  const hasHalfStar = rating % 1 !== 0
-
-  for (let i = 0; i < fullStars; i++) {
+  for (let i = 0; i < 5; i++) {
     stars.push(
-      <Star key={`full-${i}`} className="w-4 h-4 fill-film-gold text-film-gold" />
+      <Star
+        key={i}
+        className={`w-4 h-4 ${
+          i < rating ? "fill-film-gold text-film-gold" : "text-film-gold/30"
+        }`}
+      />
     )
   }
-
-  if (hasHalfStar) {
-    stars.push(
-      <div key="half" className="relative w-4 h-4">
-        <Star className="absolute w-4 h-4 text-film-gold/30" />
-        <div className="absolute overflow-hidden w-1/2">
-          <Star className="w-4 h-4 fill-film-gold text-film-gold" />
-        </div>
-      </div>
-    )
-  }
-
-  const emptyStars = 5 - Math.ceil(rating)
-  for (let i = 0; i < emptyStars; i++) {
-    stars.push(
-      <Star key={`empty-${i}`} className="w-4 h-4 text-film-gold/30" />
-    )
-  }
-
   return <div className="flex gap-0.5">{stars}</div>
 }
 
@@ -136,92 +123,120 @@ export default function LetterboxdReviewsSection() {
   }
 
   return (
-    <section className="relative py-24 md:py-32 bg-film-deep overflow-hidden">
-      {/* Background texture */}
-      <div className="absolute inset-0 bg-film-grain opacity-[0.03] pointer-events-none" />
-      
-      {/* Section header */}
-      <div className="max-w-7xl mx-auto px-6 mb-12">
-        <div className="flex items-center gap-4 mb-4">
-          {/* Letterboxd-style icon */}
-          <div className="flex gap-1">
-            <div className="w-3 h-3 rounded-full bg-[#00e054]" />
-            <div className="w-3 h-3 rounded-full bg-[#40bcf4]" />
-            <div className="w-3 h-3 rounded-full bg-[#ff8000]" />
-          </div>
-          <span className="text-sm uppercase tracking-[0.2em] text-film-gold/60">
-            From Letterboxd
-          </span>
-        </div>
-        <h2 className="font-serif text-4xl md:text-5xl text-film-cream mb-4">
-          Letterboxd Reviews
-        </h2>
-        <p className="text-film-cream/60 max-w-xl">
-          My thoughts on films that have moved, inspired, and stayed with me.
-        </p>
+    <section className="relative py-24 md:py-32 overflow-hidden">
+      {/* Background image with overlay */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/home.JPG-rbZsPF1GVSJpcZ67sVID1dQFdBvFJQ.jpeg"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-film-dark/85" />
       </div>
 
-      {/* Carousel container */}
-      <div className="relative">
-        {/* Navigation arrows */}
-        <button
-          onClick={() => scroll("left")}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-film-charcoal/80 backdrop-blur-sm border border-film-gold/20 flex items-center justify-center text-film-cream hover:bg-film-gold/20 transition-colors"
-          aria-label="Scroll left"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-film-charcoal/80 backdrop-blur-sm border border-film-gold/20 flex items-center justify-center text-film-cream hover:bg-film-gold/20 transition-colors"
-          aria-label="Scroll right"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </button>
+      {/* Film grain texture */}
+      <div className="absolute inset-0 bg-film-grain opacity-[0.03] pointer-events-none" />
 
-        {/* Scrollable reviews */}
-        <div
-          ref={scrollContainerRef}
-          className="flex gap-6 overflow-x-auto px-6 md:px-16 pb-4 snap-x snap-mandatory"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {reviews.map((review) => (
-            <button
-              key={review.id}
-              onClick={() => setSelectedReview(review)}
-              className="group flex-shrink-0 snap-center focus:outline-none focus-visible:ring-2 focus-visible:ring-film-gold rounded-lg"
+      {/* Content */}
+      <div className="relative z-10">
+        {/* Section header */}
+        <div className="max-w-7xl mx-auto px-6 mb-12">
+          <div className="flex items-center gap-4 mb-4">
+            {/* Letterboxd-style icon */}
+            <div className="flex gap-1">
+              <div className="w-3 h-3 rounded-full bg-[#00e054]" />
+              <div className="w-3 h-3 rounded-full bg-[#40bcf4]" />
+              <div className="w-3 h-3 rounded-full bg-[#ff8000]" />
+            </div>
+            <span className="text-sm uppercase tracking-[0.2em] text-film-gold/60">
+              Film Reviews
+            </span>
+          </div>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <h2 className="font-serif text-4xl md:text-5xl text-film-cream mb-4">
+                Letterboxd Reviews
+              </h2>
+              <p className="text-film-cream/60 max-w-xl">
+                My thoughts on films that have moved, inspired, and stayed with me.
+              </p>
+            </div>
+            <a
+              href="https://letterboxd.com/nerissa_eryn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-film-gold hover:text-film-cream transition-colors group"
             >
-              <div className="relative w-48 md:w-56 overflow-hidden rounded-lg">
-                {/* Poster */}
-                <div className="relative aspect-[2/3] overflow-hidden rounded-lg">
-                  <Image
-                    src={review.posterUrl}
-                    alt={review.movieTitle}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-film-dark via-film-dark/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                  
-                  {/* "Read Review" hint on hover */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-sm font-medium text-film-cream bg-film-dark/60 backdrop-blur-sm px-4 py-2 rounded-full border border-film-gold/30">
-                      Read Review
-                    </span>
+              <span className="text-sm uppercase tracking-wider">View Profile</span>
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
+        </div>
+
+        {/* Carousel container */}
+        <div className="relative">
+          {/* Navigation arrows */}
+          <button
+            onClick={() => scroll("left")}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-film-charcoal/80 backdrop-blur-sm border border-film-gold/20 flex items-center justify-center text-film-cream hover:bg-film-gold/20 transition-colors"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <button
+            onClick={() => scroll("right")}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-film-charcoal/80 backdrop-blur-sm border border-film-gold/20 flex items-center justify-center text-film-cream hover:bg-film-gold/20 transition-colors"
+            aria-label="Scroll right"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          {/* Scrollable reviews */}
+          <div
+            ref={scrollContainerRef}
+            className="flex gap-6 overflow-x-auto px-6 md:px-16 pb-4 snap-x snap-mandatory scrollbar-hide"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {reviews.map((review) => (
+              <button
+                key={review.id}
+                onClick={() => setSelectedReview(review)}
+                className="group flex-shrink-0 snap-center focus:outline-none focus-visible:ring-2 focus-visible:ring-film-gold rounded-lg"
+              >
+                <div className="relative w-48 md:w-56 overflow-hidden rounded-lg">
+                  {/* Poster */}
+                  <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-2xl">
+                    <Image
+                      src={review.posterUrl}
+                      alt={review.movieTitle}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Hover overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-film-dark via-film-dark/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+
+                    {/* "Read Review" hint on hover */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-sm font-medium text-film-cream bg-film-dark/60 backdrop-blur-sm px-4 py-2 rounded-full border border-film-gold/30">
+                        Read Review
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Info below poster */}
+                  <div className="mt-4 text-left">
+                    <h3 className="font-serif text-lg text-film-cream group-hover:text-film-gold transition-colors truncate">
+                      {review.movieTitle}
+                    </h3>
+                    <p className="text-sm text-film-cream/50 mb-2">{review.year}</p>
+                    <StarRating rating={review.rating} />
                   </div>
                 </div>
-
-                {/* Info below poster */}
-                <div className="mt-4 text-left">
-                  <h3 className="font-serif text-lg text-film-cream group-hover:text-film-gold transition-colors truncate">
-                    {review.movieTitle}
-                  </h3>
-                  <p className="text-sm text-film-cream/50 mb-2">{review.year}</p>
-                  <StarRating rating={review.rating} />
-                </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -274,16 +289,22 @@ export default function LetterboxdReviewsSection() {
                   </p>
                 </div>
 
-                {/* Letterboxd link hint */}
+                {/* Letterboxd link */}
                 <div className="mt-8 pt-6 border-t border-film-gold/10">
-                  <div className="flex items-center gap-2 text-sm text-film-cream/40">
+                  <a
+                    href={selectedReview.letterboxdUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 text-sm text-film-cream/60 hover:text-film-gold transition-colors group"
+                  >
                     <div className="flex gap-1">
                       <div className="w-2 h-2 rounded-full bg-[#00e054]" />
                       <div className="w-2 h-2 rounded-full bg-[#40bcf4]" />
                       <div className="w-2 h-2 rounded-full bg-[#ff8000]" />
                     </div>
-                    <span>Originally posted on Letterboxd</span>
-                  </div>
+                    <span>View on Letterboxd</span>
+                    <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
                 </div>
               </div>
             </div>

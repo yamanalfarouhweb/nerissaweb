@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Play, FileText, ExternalLink, ChevronDown, Headphones } from "lucide-react"
+import { Play, FileText, ExternalLink, ChevronDown, Headphones, Download } from "lucide-react"
 
 const universityWork = {
   films: [
@@ -50,7 +50,17 @@ const universityWork = {
       id: "life-is-strange-adaptation",
       title: "Video Game Adaptation - Life is Strange 2",
       description: "Within my second year at Northumbria University, for my module 'Creative Development' I took on the challenge of adapting the episodic video game - 'Life is Strange 2'. Giving myself a heavy workload was a passion project for me as I hold the game closely to my heart, and in return, I developed ten episodes of the show whilst analysing both the statistical choices of previous players and the structure of the game.",
-      additionalInfo: "Examples of the script treatment for Episode 1 is available, as well as the portfolio submitted as part of the module, detailing progress throughout completing the module."
+      additionalInfo: "Examples of the script treatment for Episode 1 is available, as well as the portfolio submitted as part of the module, detailing progress throughout completing the module.",
+      downloads: [
+        {
+          name: "Episode 1 - 1452 Lame Avenue (Script Treatment)",
+          url: "https://blobs.vusercontent.net/blob/Episode%201%20-%201452%20Lame%20Avenue-Vs5cHBVoOo6kpTyc3XWCr9CfkhiuzP.pdf"
+        },
+        {
+          name: "Research and Development Portfolio",
+          url: "https://blobs.vusercontent.net/blob/Research%20and%20Development%20Portfolio%20-%20Nerissa%20Gladstone-73QmHYj1kHxLrcPrxuoqZaoO1iRrNt.pdf"
+        }
+      ]
     }
   ]
 }
@@ -269,7 +279,23 @@ export default function PreviousWorkSection() {
                       <h4 className="font-serif text-lg text-film-dark mb-2">{work.title}</h4>
                       <p className="text-film-dark/70 text-sm mb-3">{work.description}</p>
                       {work.additionalInfo && (
-                        <p className="text-film-dark/50 text-xs italic">{work.additionalInfo}</p>
+                        <p className="text-film-dark/50 text-xs italic mb-4">{work.additionalInfo}</p>
+                      )}
+                      {work.downloads && work.downloads.length > 0 && (
+                        <div className="flex flex-wrap gap-3 mt-4">
+                          {work.downloads.map((download, i) => (
+                            <a
+                              key={i}
+                              href={download.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 bg-film-dark text-white text-sm rounded-lg hover:bg-yellow-500 hover:text-film-dark transition-all duration-200"
+                            >
+                              <Download className="w-4 h-4" />
+                              {download.name}
+                            </a>
+                          ))}
+                        </div>
                       )}
                     </div>
                   ))}

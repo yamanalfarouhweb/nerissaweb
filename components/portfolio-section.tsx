@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, FileText, ChevronRight } from "lucide-react"
+import { X, FileText, ChevronRight, Download } from "lucide-react"
 
 const portfolioItems = [
   {
@@ -10,6 +10,8 @@ const portfolioItems = [
     title: "Remnant",
     category: "Screenplay",
     synopsis: "In the aftermath of a zombie apocalypse, a group of friends learn to live in the new world whilst discovering that not everyone and everything is as it seems.",
+    pdfUrl: "https://blobs.vusercontent.net/blob/Remnant-QXybzm3Vth73x12Bsq5cP3gSnJiZLf.pdf",
+    pdfName: "Remnant.pdf",
     scriptExcerpt: {
       title: "Opening Sequence",
       content: `FADE IN:
@@ -68,6 +70,8 @@ CUT TO:`
     title: "The Solus Experiments",
     category: "Screenplay",
     synopsis: "A scientist is tasked to document the Solus Experiments, unaware that she is the true focus of the experiment.",
+    pdfUrl: "https://blobs.vusercontent.net/blob/The%20Solus%20Experiments-RHLLN0jsde9tmu4JTCGipMN0cUxxNc.pdf",
+    pdfName: "The Solus Experiments.pdf",
     hasFullScript: true,
     scriptPages: 11,
     scriptContent: `FADE IN:
@@ -331,40 +335,21 @@ export default function PortfolioSection() {
                   </p>
                 </div>
 
-                {/* Script section toggle */}
-                <div className="border-t border-film-dark/10 pt-8">
-                  <button
-                    onClick={() => setShowScript(!showScript)}
-                    className="flex items-center gap-3 text-film-dark hover:text-yellow-600 transition-colors group"
-                  >
-                    <FileText className="w-5 h-5" />
-                    <span className="font-medium">
-                      {activeItem.hasFullScript 
-                        ? `View Full Script (${activeItem.scriptPages} pages)` 
-                        : `View Script Excerpt - ${activeItem.scriptExcerpt?.title}`}
-                    </span>
-                    <ChevronRight className={`w-4 h-4 transition-transform ${showScript ? 'rotate-90' : ''}`} />
-                  </button>
-
-                  <AnimatePresence>
-                    {showScript && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mt-6 bg-film-cream rounded-xl p-6 md:p-8">
-                          <pre className="font-mono text-sm text-film-dark/80 whitespace-pre-wrap leading-relaxed">
-                            {activeItem.hasFullScript 
-                              ? activeItem.scriptContent 
-                              : activeItem.scriptExcerpt?.content}
-                          </pre>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                {/* Download Script Button */}
+                {activeItem.pdfUrl && (
+                  <div className="border-t border-film-dark/10 pt-8">
+                    <a
+                      href={activeItem.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={activeItem.pdfName}
+                      className="inline-flex items-center gap-3 px-6 py-3 bg-film-dark text-white rounded-lg hover:bg-yellow-500 hover:text-film-dark transition-all duration-200 group"
+                    >
+                      <Download className="w-5 h-5" />
+                      <span className="font-medium">Download Full Script (PDF)</span>
+                    </a>
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>

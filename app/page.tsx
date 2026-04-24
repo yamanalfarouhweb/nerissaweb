@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import HeroSection from "@/components/hero-section"
+import AboutSection from "@/components/about-section"
 import ProjectsSection from "@/components/projects-section"
 import ScrollStackSection from "@/components/scroll-stack-section"
 import FavoriteQuoteSection from "@/components/favorite-quote-section"
@@ -16,6 +17,9 @@ export default function Home() {
     <main className="min-h-screen bg-film-dark text-film-cream">
       {/* ===== HERO SECTION ===== */}
       <HeroSection />
+
+      {/* ===== ABOUT SECTION ===== */}
+      <AboutSection />
 
       {/* ===== PORTFOLIO / PROJECTS SECTION ===== */}
       <ProjectsSection 

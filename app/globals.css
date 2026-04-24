@@ -10,7 +10,8 @@
   --film-charcoal: #141418;
   --film-deep: #0f0f14;
   --film-cream: #f5f0e6;
-  --film-gold: #c9a962;
+  --film-gold: #eab308; /* Yellow as main accent color */
+  --film-yellow: #eab308;
   
   /* Design system tokens */
   --background: oklch(0.08 0.01 270);
@@ -94,6 +95,7 @@
   --color-film-deep: var(--film-deep);
   --color-film-cream: var(--film-cream);
   --color-film-gold: var(--film-gold);
+  --color-film-yellow: var(--film-yellow);
   
   --color-background: var(--background);
   --color-foreground: var(--foreground);

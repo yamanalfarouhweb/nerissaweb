@@ -124,17 +124,8 @@ export default function LetterboxdReviewsSection() {
 
   return (
     <section className="relative py-24 md:py-32 overflow-hidden">
-      {/* Background image with overlay */}
-      <div className="absolute inset-0">
-        <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/home.JPG-rbZsPF1GVSJpcZ67sVID1dQFdBvFJQ.jpeg"
-          alt=""
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-film-dark/85" />
-      </div>
+      {/* Background with subtle gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-film-dark via-film-charcoal to-film-dark" />
 
       {/* Film grain texture */}
       <div className="absolute inset-0 bg-film-grain opacity-[0.03] pointer-events-none" />

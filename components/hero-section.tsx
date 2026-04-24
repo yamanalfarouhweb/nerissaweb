@@ -17,6 +17,19 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* ===== BACKGROUND IMAGE ===== */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/home.JPG-rbZsPF1GVSJpcZ67sVID1dQFdBvFJQ.jpeg"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-film-dark/60" />
+      </div>
+
       {/* ===== BACKGROUND GRAIN TEXTURE ===== */}
       <div className="absolute inset-0 bg-film-grain opacity-30 pointer-events-none z-10" />
       
@@ -75,16 +88,12 @@ export default function HeroSection() {
           Change the text below to the student's name
         */}
         <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-wide mb-4 text-film-cream">
-          Nerissa Eryn
+          Nerissa Gladstone
         </h1>
 
         {/* ===== TAGLINE ===== */}
-        {/* 
-          ===== EDIT TAGLINE HERE =====
-          Customize the tagline below
-        */}
         <p className="text-film-gold text-lg md:text-xl tracking-[0.3em] uppercase font-light mb-8">
-          Filmmaker | Visual Storyteller
+          Screenwriter
         </p>
 
         {/* ===== SUBTITLE / BIO ===== */}

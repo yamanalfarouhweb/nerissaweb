@@ -6,6 +6,7 @@ import ProjectsSection from "@/components/projects-section"
 import ScrollStackSection from "@/components/scroll-stack-section"
 import FavoriteQuoteSection from "@/components/favorite-quote-section"
 import DomeGallerySection from "@/components/dome-gallery-section"
+import LetterboxdReviewsSection from "@/components/letterboxd-reviews-section"
 import Footer from "@/components/footer"
 
 export default function Home() {
@@ -30,6 +31,9 @@ export default function Home() {
 
       {/* ===== DOME GALLERY SECTION ===== */}
       <DomeGallerySection />
+
+      {/* ===== LETTERBOXD REVIEWS SECTION ===== */}
+      <LetterboxdReviewsSection />
 
       {/* ===== FOOTER ===== */}
       <Footer />
